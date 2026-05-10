@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VectorMind</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="mainMenu" class="main-menu">
+      <div class="menu-header">
+        <h1 class="logo">VectorMind</h1>
+        <p>Domine a soma de vetores. Arraste, conecte e calcule.</p>
+      </div>
+
+      <div class="levels-container">
+        <div class="level-card">
+          <h2 class="level-title color-l1">Nível 1</h2>
+          <p class="level-desc">Iniciante. 2 vetores.</p>
+          <span class="question-count">5 questões</span>
+          <button class="btn-play" data-level="1">Jogar</button>
+        </div>
+
+        <div class="level-card">
+          <h2 class="level-title color-l2">Nível 2</h2>
+          <p class="level-desc">Desafio. 3 vetores.</p>
+          <span class="question-count">7 questões</span>
+          <button class="btn-play" data-level="2">Jogar</button>
+        </div>
+
+        <div class="level-card">
+          <h2 class="level-title color-l3">Nível 3</h2>
+          <p class="level-desc">Avançado. 4 vetores.</p>
+          <span class="question-count">10 questões</span>
+          <button class="btn-play" data-level="3">Jogar</button>
+        </div>
+
+        <div class="level-card">
+          <h2 class="level-title color-l4">Nível 4</h2>
+          <p class="level-desc">Mestre. Até 5 vetores.</p>
+          <span class="question-count">15 questões</span>
+          <button class="btn-play" data-level="4">Jogar</button>
+        </div>
+      </div>
+
+      <div class="menu-footer">
+        <button class="btn-secondary">
+          <i class="icon-trophy"></i> 🏅 Ranking
+        </button>
+        <button class="btn-secondary" id="btnHowToPlay">
+          <i class="icon-help"></i> ℹ️ Como Jogar
+        </button>
+      </div>
+    </div>
+
+    <div id="gameInterface" class="game-wrapper hidden">
+      <header class="topbar">
+        <button id="btnBackToMenu" class="btn-back">← Voltar</button>
+        <div class="level-info" id="displayLevel">Nível 1</div>
+        <div class="challenge-info">Desafio: 1/5</div>
+        <div class="timer">00:00</div>
+        <div class="score">Pontuação: 0</div>
+      </header>
+
+      <div class="instruction-center">
+        <h2>Calcule: <b>r</b> = <b>a</b> + <b>b</b></h2>
+      </div>
+
+      <main class="game-container">
+        <section class="canvas-area">
+          <canvas id="vectorCanvas"></canvas>
+          <div id="contextMenu" class="context-menu hidden">
+            <div class="menu-title">Propriedades</div>
+            <button id="btnInvert">Inverter Sentido</button>
+            <div class="multiply-group">
+              <label>Multiplicar |n|:</label>
+              <input
+                type="number"
+                id="inputMultiply"
+                step="0.1"
+                value="1"
+                disabled
+              />
+              <button id="btnMultiply" disabled>Aplicar</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div id="vectorList" class="vector-list"></div>
+          <div class="controls">
+            <button id="btnInvertVector">Inverter</button>
+            <button id="btnDelete">Deletar</button>
+            <button id="btnCalculator">Calculadora</button>
+            <button id="btnConfirm" class="btn-primary">
+              Confirmar Resposta
+            </button>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <div id="calcModal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Calculadora Científica</h3>
+        <button id="closeCalc">Fechar</button>
+      </div>
+    </div>
+
+    <div id="howToPlayModal" class="modal hidden">
+      <div class="modal-content text-left">
+        <h3>Como Jogar</h3>
+        <p>
+          A soma de vetores consiste em encontrar um vetor resultante
+          <b>r</b> que represente a combinação exata de dois ou mais vetores.
+        </p>
+        <br />
+        <p>
+          <b>Geometricamente:</b> Utilize a regra do polígono. Posicione a
+          origem do vetor <b>b</b> exatamente na extremidade do vetor <b>a</b>.
+          O vetor resultante <b>r</b> será aquele traçado da origem do primeiro
+          vetor até a extremidade do último.
+        </p>
+        <br />
+        <p>
+          <b>Algebricamente:</b> A resultante será dada pela soma direta de suas
+          componentes escalares: <b>r</b> = (xa + xb)î + (ya + yb)ĵ.
+        </p>
+        <br />
+        <button id="closeHowToPlay">Entendi</button>
+      </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

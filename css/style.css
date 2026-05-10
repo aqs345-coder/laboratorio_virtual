@@ -1,0 +1,350 @@
+/* Cores base do tema escuro */
+:root {
+  --bg-dark: #12121a;
+  --panel-bg: #1e1e2d;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent-purple: #8b5cf6;
+  --grid-line: #2a2b36;
+  --color-l1: #4ade80; /* Verde */
+  --color-l2: #fbbf24; /* Amarelo */
+  --color-l3: #f87171; /* Vermelho */
+  --color-l4: #a78bfa; /* Roxo */
+}
+/* Adicione no topo junto às suas variáveis */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Header e Instruções */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background-color: var(--panel-bg);
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.instruction-center {
+  text-align: center;
+  padding: 1rem;
+  font-size: 1.2rem;
+}
+
+/* Layout Principal */
+.game-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.canvas-area {
+  flex: 1;
+  position: relative;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.side-panel {
+  width: 350px;
+  background-color: var(--panel-bg);
+  border-left: 1px solid var(--grid-line);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+/* Lista de Vetores e Botões */
+.vector-list {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+}
+
+.vector-item {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.vector-details {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.controls button {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 0.5rem;
+  background-color: #334155;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.controls button:hover {
+  background-color: #475569;
+}
+
+.controls .btn-primary {
+  background-color: var(--accent-purple);
+}
+
+/* Utilitários Essenciais */
+.hidden {
+  display: none !important;
+}
+
+/* Menu de Contexto (Clique Direito) */
+.context-menu {
+  position: absolute;
+  background-color: var(--panel-bg);
+  border: 1px solid var(--grid-line);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+
+/* Modal da Calculadora */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+/* ==================== ESTRUTURA DO MODAL ==================== */
+.modal-content {
+  background-color: var(--panel-bg);
+  padding: 2.5rem;
+  border-radius: 12px;
+
+  /* Controle de Largura */
+  width: 90%;
+  max-width: 650px; /* Impede que a janela fique gigantesca em monitores grandes */
+
+  /* Controle de Altura */
+  max-height: 80vh; /* Ocupa no máximo 80% da altura da tela */
+  overflow-y: auto; /* Adiciona barra de rolagem se o texto for muito grande */
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==================== ESTILIZAÇÃO DO TEXTO DO MODAL ==================== */
+#howToPlayModal h3 {
+  text-align: center; /* Centraliza o título */
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: white;
+}
+
+#howToPlayModal p {
+  text-align: justify; /* Justifica o texto para ficar com blocos retos */
+  line-height: 1.6; /* Melhora a leitura aumentando o espaço entre as linhas */
+  margin-bottom: 1rem;
+  color: var(--text-main);
+}
+
+/* ==================== MENU PRINCIPAL ==================== */
+.main-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100%;
+}
+
+.menu-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.logo {
+  font-size: 3.5rem;
+  color: #ff8a65; /* Tom alaranjado/salmão da imagem */
+  margin-bottom: 0.5rem;
+}
+
+.levels-container {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.level-card {
+  background-color: var(--panel-bg);
+  width: 220px;
+  padding: 2rem 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.level-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.level-title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.color-l1 {
+  color: var(--color-l1);
+}
+.color-l2 {
+  color: var(--color-l2);
+}
+.color-l3 {
+  color: var(--color-l3);
+}
+.color-l4 {
+  color: var(--color-l4);
+}
+
+.level-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  flex-grow: 1;
+}
+
+.question-count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.btn-play {
+  background-color: var(--accent-purple);
+  color: white;
+  border: none;
+  padding: 0.6rem 2rem;
+  border-radius: 30px; /* Formato pílula */
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-play:hover {
+  background-color: #7c3aed;
+}
+
+.menu-footer {
+  display: flex;
+  gap: 1.5rem; /* Um espaço um pouco maior e mais elegante entre os botões */
+  margin-top: 1rem;
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.05); /* Fundo translúcido sutil */
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Borda quase invisível para dar textura */
+  padding: 0.6rem 1.5rem;
+  border-radius: 30px; /* Formato de pílula arredondada */
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.15
+  ); /* Clareia suavemente ao passar o mouse */
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px); /* Efeito de leve flutuação */
+}
+
+.btn-secondary i {
+  font-style: normal;
+  font-size: 1.1rem;
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+  margin-right: 1rem;
+}
+
+.btn-back:hover {
+  color: white;
+}
+
+/* Envolve a tela do jogo para ocupar tudo quando ativa */
+.game-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+}
+
+/* ==================== BOTÃO "ENTENDI" (Modal Como Jogar) ==================== */
+#closeHowToPlay {
+  display: block;
+  margin: 1.5rem auto 0 auto; /* O 'auto' nas laterais centraliza o botão perfeitamente */
+  width: 200px; /* Largura fixa para não esticar de ponta a ponta */
+  background: linear-gradient(135deg, var(--accent-purple), #6d28d9);
+  color: white;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+#closeHowToPlay:hover {
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  box-shadow: 0 6px 16px rgba(139, 92, 246, 0.5);
+  transform: translateY(-2px);
+}
